@@ -3,7 +3,7 @@ title = "Home"
 sort_by = "weight"
 +++
 
-{% section() %}
+{% <section> %}
 ## Short resume
 
 - Full stack developer at [transport.data.gouv.fr](https://transport.data.gouv.fr) (since 2024)
@@ -15,11 +15,11 @@ sort_by = "weight"
 - <span data-comment="and I thought my jokes were bad">Joker since the '80s</span>
 
 More in the [detailed version](@/resume.md).
-{% end %}
+{% </section> %}
 
-{% section() %}
+{% <section> %}
 ## Socials
 
 - <a href="https://pouet.chapril.org/@ptitfred" rel="noopener me" target="_blank">Mastodon</a>, <a href="https://twitter.com/ptit_fred" rel="noopener me" target="_blank">Twitter</a>, [Github](https://github.com/ptitfred) & [LinkedIn](https://www.linkedin.com/in/fmenou)
 - <span data-comment="really want to contact me?">[contact@frederic.menou.me](mailto:contact@frederic.menou.me) by email</span>
-{% end %}
+{% </section> %}

@@ -2,9 +2,7 @@
 
 {% block title %}{{ page.title }} | {{ super() }}{% endblock %}
 
-{% if page.description %}
-{% block description %}{{ page.description | markdown(inline=true) | striptags }}{% endblock %}
-{% endif %}
+{% block description %}{% if page.description %}{{ page.description | markdown(inline=true) | striptags }}{% else %}{{ config.description }}{% endif %}{% endblock %}
 
 {% block header %}
   <link href="{{ get_url(path="blog.css", cachebust=true) }}" rel="stylesheet">

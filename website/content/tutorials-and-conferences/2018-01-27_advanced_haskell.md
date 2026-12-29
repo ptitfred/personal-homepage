@@ -12,4 +12,4 @@ tags = ["tutorial", "french"]
 
 More advanced series of videos about Haskell, in French:
 
-{{ youtube(id="4XcYJU2Ni9g", playlist="PL8INnc2wyTEm1VAIFmEljN4qIf14GB8F4", class="yt_embed") }}
+{{<youtube id="4XcYJU2Ni9g" playlist="PL8INnc2wyTEm1VAIFmEljN4qIf14GB8F4" class="yt_embed" />}}
