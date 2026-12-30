@@ -143,6 +143,15 @@ in
         default = true;
       };
 
+      autoUpdate = mkEnableOption "automatic background updates" // {
+        description = ''
+          If enabled (the default), a systemd timer rebuilds and deploys the
+          website from `flakeInput` every minute. Set it to false to keep the
+          site hosted but stop the automatic background updates.
+        '';
+        default = true;
+      };
+
       flakeInput = mkOption {
         type = types.str;
         default = "github:ptitfred/personal-homepage";
@@ -209,7 +218,7 @@ in
         };
       };
 
-      systemd.timers.homepage-deployment = {
+      systemd.timers.homepage-deployment = mkIf cfg.autoUpdate {
         description = "Utility to install the web pages to a Nix profile";
         timerConfig.OnCalendar = "*:*:00";
         wantedBy = [ "timers.target" ];
