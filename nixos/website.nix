@@ -37,13 +37,16 @@ let
 
   vhostRedirectionBaseDefinition = {
     forceSSL = cfg.secure;
-    enableACME = cfg.secure;
     globalRedirect = cfg.domain;
   };
 
+  # Aliases are covered by the main certificate via extraDomainNames: reuse it
+  # (useACMEHost) instead of requesting a second lineage for the same identifier
+  # (lego 5 warns about non-unique identifiers across certificates).
+  # acmeFallbackHost keeps challenge proxying to the main host as before.
   vhostRedirectionOptionalDefinition =
     if cfg.secure
-    then { acmeFallbackHost = cfg.domain; }
+    then { useACMEHost = cfg.domain; acmeFallbackHost = cfg.domain; }
     else {};
 
   redirect = alias: {
