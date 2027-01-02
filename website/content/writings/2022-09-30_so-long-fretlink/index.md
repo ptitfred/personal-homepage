@@ -8,7 +8,7 @@ media-types = ["blog"]
 tags = ["career", "english"]
 +++
 
-{{ banner(alt="An empty truck viewed from the top, alonside a forklift.", src="so-long-trucks-banner.jpg") }}
+{{<banner alt="An empty truck viewed from the top, alonside a forklift." src="so-long-trucks-banner.jpg" />}}
 
 3 months ago was my last day at [Fretlink](https://www.fretlink.com/).
 

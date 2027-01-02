@@ -1,0 +1,58 @@
+{# Tera v2 component definitions (Zola >= 0.23 replaced shortcodes with components).
+   Components are registered globally, so they can live in any template file; this
+   mirrors the convention used in Zola's own test site. #}
+
+{% component announce() %}
+<section class="announce">{{ body | markdown | safe }}</section>
+{% endcomponent %}
+
+{% component banner(src, alt, title=None, variant=None) %}
+<figure class="banner {%if variant %}{{variant}}{% endif %}">
+  <img alt="{{ alt }}" src="{{ src }}" {% if title %} title="{{ title }}" {% endif %}>
+</figure>
+{% endcomponent %}
+
+{% component disclaimer() %}
+<div class="disclaimer">
+  {{ body | markdown | safe }}
+</div>
+{% endcomponent %}
+
+{# `nth` used to be provided automatically by Zola's shortcodes; it is now an explicit parameter. #}
+{% component figure(src, alt, nth) %}
+<figure class="figure" id="fig-{{nth}}">
+  <img alt="{{ alt }}" src="{{ src }}" title="{{ alt }}">
+  <figcaption><a href="#fig-{{nth}}">fig {{ nth }}</a> — {{ body | markdown | safe }}</figcaption>
+</figure>
+{% endcomponent %}
+
+{% component key_point() %}
+<div class="key-point">
+  {{ body | markdown | safe }}
+</div>
+{% endcomponent %}
+
+{% component meme(src, alt, top=None, bottom=None, variant=None) %}
+<figure class="meme {%if variant %}{{variant}}{% endif %}">
+  <img alt="{{ alt }} {% if top %}{{ top }}{% endif %} {% if bottom %}{{ bottom }}{% endif %}" src="{{ src }}">
+  <div class="top">{% if top %}{{ top }}{% endif %}</div>
+  <div class="bottom">{% if bottom %}{{ bottom }}{% endif %}</div>
+</figure>
+{% endcomponent %}
+
+{% component pouet(url) %}
+<iframe src="{{url}}/embed" class="mastodon-embed" style="border: 0; margin: 0.8rem auto;" width="90%" allowfullscreen="allowfullscreen"></iframe>
+<script src="https://pouet.chapril.org/embed.js" async="async"></script>
+{% endcomponent %}
+
+{% component section() %}
+<section>
+  {{ body | markdown | safe }}
+</section>
+{% endcomponent %}
+
+{% component youtube(id, class=None, playlist=None, autoplay=None) %}
+<div {% if class %}class="{{class}}"{% endif %}>
+    <iframe src="https://www.youtube-nocookie.com/embed/{{id}}{% if playlist %}?list={{playlist}}{% endif %}{% if autoplay %}?autoplay=1{% endif %}" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+</div>
+{% endcomponent %}

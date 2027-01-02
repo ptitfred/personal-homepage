@@ -9,7 +9,7 @@ programming-languages = ["haskell", "rust"]
 tags = ["haskell", "rust", "english"]
 +++
 
-{{ banner(src="./haskellers-for-hire.jpg", alt="Photo of myself with a t-shirt saying: 'haskellers for hire!'", variant="compact") }}
+{{<banner src="./haskellers-for-hire.jpg" alt="Photo of myself with a t-shirt saying: 'haskellers for hire!'" variant="compact" />}}
 
 ## A bit of history
 
@@ -53,14 +53,7 @@ But still, soon after I started looking for a new gig, willing to gather part of
 
 If you look for haskell positions, you will most likely find a few things in financial institutions, some industries not hiring very actively, and the rest and majority: Blockchain projects.
 
-{{
-  meme(
-    src="./buzz-woody-everywhere.jpg"
-    alt="Buzz and Woody from Toys Story as a meme"
-    top="Blockchain"
-    bottom="Blockchain everywhere"
-  )
-}}
+{{<meme src="./buzz-woody-everywhere.jpg" alt="Buzz and Woody from Toys Story as a meme" top="Blockchain" bottom="Blockchain everywhere" />}}
 
 And that's a shame, especially when like me you don't want to work in this sector.
 
@@ -73,11 +66,11 @@ The harsh reality was:
 
 As of 2024 this is still the case I'm afraid.
 
-{% key_point() %}
+{% <key_point> %}
 **Obvious conclusion**
 
 I can't expect to find a company willing to pay me a decent wage to use Haskell or Purescript on something I deem acceptable (ie not Blockchain mostly).
-{% end %}
+{% </key_point> %}
 
 It took me all of 2023 to accept that.
 
@@ -114,12 +107,7 @@ I find it amusing that Haskell is so strict regarding mutability and effects, an
 - tooling and libraries make it a general purpose language, so quite a safe choice when launching a project. wasm and embedded are 2 minor use cases of the language, so learning it can be fruitful for other usages
 - rust is way more accepted as a general purpose language than Haskell (perceived as niche, hard to learn, hard to recruit for), making it a more consensuable choice and easy to push for future projects
 
-{{
-  banner(
-    src="./Christmas_Island_Nat_Park_banner.jpg"
-    alt="Red crabs crossing a road when migrating on the Christmas Island"
-  )
-}}
+{{<banner src="./Christmas_Island_Nat_Park_banner.jpg" alt="Red crabs crossing a road when migrating on the Christmas Island" />}}
 
 Time for me to migrate to rust?
 
@@ -129,11 +117,11 @@ All of this looks good to me ; I can totally work on a complex project with a la
 
 To be honest it was a pragmatic move at first.
 
-{% key_point() %}
+{% <key_point> %}
 I love my job, and battling with nodejs and other ecosystems is not something I'm ok with on a daily basis.
 
 Rust is not like this. I enjoyed the onboarding, working with it on a pet project, and I'm eager to start something bigger. [Wanna work with me?](https://www.funkythunks.dev/work-with-me)
-{% end %}
+{% </key_point> %}
 
 As a bonus Rust is very well equipped to hack embedded systems (Raspberry, Arduino, and alike) with [embassy] and that's very appealing. I don't see myself being involved with it professionnaly, but it will be a nice pet project later this year for sure!
 
@@ -145,7 +133,7 @@ Well, not really I guess. I will miss servant for instance, and Purescript for t
 
 If I was given the opportunity to use it again I will for sure.
 
-{{ banner(src="./haskellers-for-hire.jpg", alt="Photo of myself with a t-shirt saying: 'haskellers for hire!'", variant="bright") }}
+{{<banner src="./haskellers-for-hire.jpg" alt="Photo of myself with a t-shirt saying: 'haskellers for hire!'" variant="bright" />}}
 
 I'm still an Haskeller for hire :heart:,
 

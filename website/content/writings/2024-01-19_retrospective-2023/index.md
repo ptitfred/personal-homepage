@@ -10,9 +10,9 @@ tags = ["english"]
 
 I pouet'ed twice while on end-of-year holidays about this past year, as it's the custom it seams:
 
-{{ pouet(url="https://pouet.chapril.org/@ptitfred/111680964384649187") }}
+{{<pouet url="https://pouet.chapril.org/@ptitfred/111680964384649187" />}}
 
-{{ pouet(url="https://pouet.chapril.org/@ptitfred/111682108611942901") }}
+{{<pouet url="https://pouet.chapril.org/@ptitfred/111682108611942901" />}}
 
 It's quite short and it doesn't elaborate on ups and downs, and reasons and contexts. I took some time to give you some details.
 
@@ -45,7 +45,7 @@ I use nix extensively, for my laptop and my personal hosting (NixOS), for dev to
 This past year I took the time to finally learn and exploit flakes. I did it for my systems (NixOS and home-manager support it natively), and for the software projects I maintain (which is not so many actually).
 
 The main take away for me is the following:
-- dependency management is way easier, at least when you manually pulled deps via [`fetchFromGithub`](https://ryantm.github.io/nixpkgs/builders/fetchers/) or equivalent. I used [niv] for the larger ones and yet it's more convenient.
+- dependency management is way easier, at least when you manually pulled deps via [`fetchFromGithub`](https://ryantm.github.io/nixpkgs/build-helpers/fetchers.chapter/) or equivalent. I used [niv] for the larger ones and yet it's more convenient.
 - composition and reuse is easier. For instance my oldest open-source project [posix-toolbox] is a collection of scripts I used on my workstation for the last 15 years and now this project is [a flake exposing an overlay](https://github.com/ptitfred/posix-toolbox/commit/63fedf493b190f7eb90350292bceb79c1daffcea#diff-206b9ce276ab5971a2489d75eb1b12999d4bf3843b7988cbe8d687cfde61dea0). When deployment locally via home-manager I have [posix-toolbox as an input](https://github.com/ptitfred/home-manager/commit/fb2a7481fb7e9aec74f1d6c7822114c8053790ed#diff-206b9ce276ab5971a2489d75eb1b12999d4bf3843b7988cbe8d687cfde61dea0), and its overlay is simply passed to the nixpkgs I use for my user space. It's a trivial example but it's still an improvement as I don't have to remember all the details when pulling it. If I need to override it downstream I can override the input of an input [as explained in the Nix manual](https://nixos.org/manual/nix/unstable/command-ref/new-cli/nix3-flake.html#flake-inputs).
 - the overall structure of a flake is a bit clumsy and there's an overhead. The nix expression can be more complex and intimidating for the newcomer, especially having to deal with target systems. Also documentation can be very light some times. Nothing new for a Nix related project though...
 
@@ -98,17 +98,17 @@ Having migrated my projects to flakes also let me used a CI tool called [Garnix]
 
 Garnix has this (unique?) feature: it reuses the same nix store for your various builds, making CI **REALLY** fast when few things change. I routinely have pull requests ready to merge under 20 seconds, with the setup phase being the longer (garnix has to assess the work first by evaluating the flake/derivation first).
 
-{% figure(src="garnix-example-checks-haskell.png", alt="A screenshot of checks in github.") %}
+{% <figure src="garnix-example-checks-haskell.png" alt="A screenshot of checks in github." nth={1}> %}
 An example of a Haskell project with a NixOS module and a NixOS virtual machine for integration testing.
-{% end %}
+{% </figure> %}
 
 One might argue you have such a feature with caches but if you ever had to maintain a CI configuration, you _know_ how tricky it can be, how painful cache invalidation can be, and that it's usually very specific to every framework or buid toolchain. **Here the caching is by design** (thanks nix) and generalized to the whole tree of dependencies, including the system ones.
 
-Another neat feature: the nix store is available as a nix cache (like the standard cache.nixos.org) and therefore you can locally reuse derivations outputs without having to build them, for instance if a colleague of yours already did some work or bumped some dependencies. [More details here](https://garnix.io/docs/caching).
+Another neat feature: the nix store is available as a nix cache (like the standard cache.nixos.org) and therefore you can locally reuse derivations outputs without having to build them, for instance if a colleague of yours already did some work or bumped some dependencies. [More details here](https://garnix.io/docs/caching) (EDIT 2026-12-30: this article is no longer available, garnix having shut down in July 2026).
 
 This is something I dreamed of for quite some time and I was eager to have at feu Fretlink. Some of my former colleagues could testify :-)
 
-Garnix is a private non open-source initiative, so it can be a no-go for you. I don't care much, I've been a user of Travis long time ago, and more recently Github Actions. But they are close to the nix ecosystem and did [explain how it works in this article](https://garnix.io/docs/steps). I guess one could clone it.
+Garnix is a private non open-source initiative, so it can be a no-go for you. I don't care much, I've been a user of Travis long time ago, and more recently Github Actions. But they are close to the nix ecosystem and did [explain how it works in this article](https://garnix.io/docs/steps) (EDIT 2026-12-30: this article is no longer available, garnix having shut down in July 2026). I guess one could clone it.
 
 [Garnix]: https://garnix.io/
 
@@ -118,9 +118,9 @@ I've been using make for the past 10 years to easily start task in a given devel
 
 I'm a hardcore git-rebase user, especially interactive rebase. It's mostly for history rewriting but it's also interesting to launch some task on some git commit of your history with the `exec` action. Having a short command to pass to those actions is quite helpful.
 
-{% figure(src="git-rebase-interactive-exec.png", alt="A screenshot of my editor when editing git rebase interactive.") %}
+{% <figure src="git-rebase-interactive-exec.png" alt="A screenshot of my editor when editing git rebase interactive." nth={2}> %}
 Example use of the exec action in `git-rebase --interactive`
-{% end %}
+{% </figure> %}
 
 But Makefiles are a bit rough on the edges, and using it this way is clearly a hack. This past year I've started migrating to [Just].
 
@@ -156,7 +156,7 @@ I uses it for automatic testing in my CI.
 
 Example of a intricate scenario, testing the login feature of a web service, chaining requests and reusing results to query the next endpoint:
 
-```hurl,linenos
+```hurl,linenos{% raw %}
 GET http://{{web_root}}/login.html
 HTTP 200
 
@@ -200,7 +200,7 @@ Authorization: Bearer {{token}}
 HTTP 200
 [Asserts]
 jsonpath "$.email"    == "frederic.menou@gmail.com"
-jsonpath "$.fullname" == "Frédéric Menou"
+jsonpath "$.fullname" == "Frédéric Menou"{% endraw %}
 ```
 
 _(Unfortunately [Zola] doesn't highlight hurl files yet. Zola uses sublime text syntax files and I couldn't find any at the time of writing this post.)_

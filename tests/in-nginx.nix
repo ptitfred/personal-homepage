@@ -26,6 +26,9 @@ testers.nixosTest {
 
       # Explicitly disable HTTPs as we can't have the ACME dance in the VM
       secure = false;
+
+      # Disable the background deployment timer in the VM
+      autoUpdate = false;
     };
 
     users.users.test_user = {
@@ -38,9 +41,6 @@ testers.nixosTest {
     services.nginx.enable = true;
 
     environment.systemPackages = [ httpie ptitfred.check-screenshots ];
-
-    # disable the timers in the VM
-    systemd.timers.homepage-deployment.enable = false;
   };
 
   testScript = builtins.readFile ./integration-test.py;
